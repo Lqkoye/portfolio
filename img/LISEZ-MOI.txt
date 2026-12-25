@@ -1,24 +1,5 @@
-DOSSIER IMAGES — Portfolio Nans Jullien
-=======================================
+Images du portfolio
 
-Dépose tes visuels ici, puis envoie-les à Claude ou remplace toi-même les blocs.
-
-ACCUEIL (aperçu des projets, visible au survol sur ordinateur et en carte sur mobile)
-  img/projet-1.jpg … img/projet-4.jpg
-  Dans index.html, chaque projet contient :
-      <span class="prow-thumb" aria-hidden="true"><span class="ph-num">01</span></span>
-  Remplace l'intérieur par :
-      <span class="prow-thumb" aria-hidden="true"><img src="img/projet-1.jpg" alt=""></span>
-
-PAGES PROJET (visuel principal + galerie)
-  img/projet-1-hero.jpg, img/projet-1-01.jpg, img/projet-1-02.jpg …
-  Remplace chaque bloc <div class="placeholder">…</div> par <img src="…" alt="Description">
-
-PORTRAIT (page À propos)
-  img/portrait.jpg — remplace le bloc placeholder du portrait.
-
-FORMATS CONSEILLÉS
-  Aperçus accueil : 1200 × 900 px (4:3)
-  Visuel principal projet : 1600 × 900 px (16:9)
-  Portrait : 900 × 1200 px (3:4)
-  Compresse-les (tinypng.com) pour garder un site rapide.
+portrait.jpg : photo des pages À propos et Contact.
+p/ : visuels des projets, en plusieurs largeurs (WebP, plus un JPEG de secours).
+Ils sont affichés dans leur format d'origine, sans recadrage ni agrandissement.

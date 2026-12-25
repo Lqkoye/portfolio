@@ -4,45 +4,62 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <base href="/portfolio/">
-<title>Page introuvable — Nans Jullien</title>
-<meta name="robots" content="noindex">
+<title>Page introuvable, Nans Jullien</title>
+<meta name="description" content="Page introuvable.">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Nans Jullien">
+<meta property="og:title" content="Page introuvable, Nans Jullien">
+<meta property="og:description" content="Page introuvable.">
+<meta property="og:url" content="https://lqkoye.github.io/portfolio/404.html">
+<meta property="og:image" content="https://lqkoye.github.io/portfolio/og-image.png?v=34">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lqkoye.github.io/portfolio/404.html">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=33">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 
+
 <header class="nav">
-  <a href="index.html" class="nav-logo" aria-label="Nans Jullien, accueil">Nans Jullien</a>
-  <nav class="nav-links" aria-label="Navigation principale">
-      <a href="index.html#projets" data-nav="projets">Projets</a>
-      <a href="a-propos.html" data-nav="apropos">À propos</a>
-      <a href="contact.html" data-nav="contact">Contact</a>
-      <span class="nav-ind" aria-hidden="true"></span>
+  <a href="index.html" class="nav-logo"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M104 14c34 4 70 28 78 64 8 36-14 70-40 90-26 20-62 26-90 12S8 132 10 100 22 40 48 24c18-11 36-12 56-10z"/></svg>Nans Jullien</a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="nav-links" id="menu" aria-label="Navigation principale">
+    <a href="index.html#projets" data-nav="projets">Projets</a>
+    <a href="a-propos.html" data-nav="apropos">À propos</a>
+    <a href="contact.html" data-nav="contact">Contact</a>
   </nav>
-  <div class="nav-end">
-    <span class="mono nav-dispo">Disponible</span>
-    <a href="mailto:nans.gabjullien@gmail.com" class="nav-cta">Écris-moi <i>↗</i></a>
-  </div>
 </header>
 
-<main class="notfound">
-  <div class="hold in" aria-hidden="true">
-    <svg viewBox="0 0 200 200"><path d="M30 92c-4-30 20-58 54-62 34-4 54 12 78 10s38 18 34 46c-4 28-28 50-62 56-34 6-56-6-76-18S34 122 30 92z"/><circle class="h-rim" cx="102" cy="96" r="9"/><circle class="h-in" cx="102" cy="96" r="3.5"/></svg>
-  </div>
-  <div class="hold hold--star hold--b in" aria-hidden="true">
-    <svg viewBox="0 0 200 200"><path d="M100 18l24 50 54 8-39 38 9 54-48-25-48 25 9-54-39-38 54-8z"/><circle class="h-rim" cx="100" cy="104" r="10"/><circle class="h-in" cx="100" cy="104" r="4"/></svg>
-  </div>
-
-  <p class="notfound-code">404</p>
-  <h1>Cette page s'est perdue en route.</h1>
-  <p>La page que tu cherches n'existe pas ou a été déplacée. Le reste du site, lui, est bien là.</p>
-  <a href="index.html" class="btn btn-primary">Retour à l'accueil <i>→</i></a>
+<main id="contenu" class="lost">
+  <h1>Cette page n’existe pas.</h1>
+  <p>Elle a peut-être été déplacée ou renommée.</p>
+  <a class="link" href="index.html">Retour à l’accueil</a>
 </main>
 
-<script src="main.js?v=33" defer></script>
+<footer class="foot">
+  <div class="foot-top">
+    <nav aria-label="Pied de page">
+      <a href="index.html#projets">Projets</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://www.linkedin.com/in/nans-jullien-30a316129/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="CV-Nans-Jullien.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+    <button type="button" data-top>Haut de page</button>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw-in">Nans Jullien</span></p>
+  <p class="foot-copy">© 2026 Nans Jullien</p>
+</footer>
+
+<script src="main.js?v=34" defer></script>
 </body>
 </html>

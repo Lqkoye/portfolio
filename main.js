@@ -277,3 +277,18 @@
   update();
 })();
 
+
+/* Nom du pied de page : la taille s'ajuste pour tenir en entier sur la largeur */
+(() => {
+  const fw = document.querySelector('.foot-word');
+  const inner = fw && fw.querySelector('.fw-in');
+  if (!inner) return;
+  const fit = () => {
+    fw.style.fontSize = '100px';
+    const avail = fw.clientWidth, w = inner.scrollWidth;
+    if (avail && w) fw.style.fontSize = Math.min(240, Math.floor(100 * avail * 0.99 / w)) + 'px';
+  };
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 120); });
+})();

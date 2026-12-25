@@ -1235,3 +1235,10 @@ body::after{ display:none; }
   .js .roadmap-w::after{ transform:scaleX(.1667); transition:none; }
   .js .pipe li.is-ai{ background:var(--pc); color:var(--pc-on); }
 }
+
+/* ---------- v31 ---------- */
+.hero-bg{ background:none; -webkit-mask-image:none; mask-image:none; }
+.hg{ display:none; }
+/* nom du pied de page : toujours en entier, quelle que soit la largeur */
+.foot-word{ font-size:clamp(44px,13.2vw,220px); line-height:1; white-space:nowrap; }
+.js .foot-word.reveal{ overflow:hidden; padding:.08em 0 .1em; margin-top:30px; }

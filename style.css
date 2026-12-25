@@ -1185,3 +1185,53 @@ body::after{ display:none; }
 .tape--a .t-hold{ width:clamp(28px,3vw,44px); }
 .tape::before{ top:8px; } .tape::after{ bottom:8px; }
 .hero-bg{ -webkit-mask-image:linear-gradient(to bottom, #000 0, #000 70%, transparent 100%); mask-image:linear-gradient(to bottom, #000 0, #000 70%, transparent 100%); }
+
+/* ---------- v30 : transitions entre pages ---------- */
+@view-transition{ navigation:auto; }
+::view-transition-group(*){ animation-duration:.55s; animation-timing-function:cubic-bezier(.2,.8,.2,1); }
+::view-transition-old(root), ::view-transition-new(root){ animation-duration:.35s; }
+@media (prefers-reduced-motion:reduce){ @view-transition{ navigation:none; } }
+
+/* second visuel au survol */
+.prow-thumb .alt, .pfeat-visual .alt{ opacity:0; transition:opacity .45s var(--ease); }
+@media (hover:hover) and (pointer:fine){
+  .prow:hover .prow-thumb .alt, .prow:focus-visible .prow-thumb .alt, .pfeat:hover .pfeat-visual .alt, .pfeat:focus-visible .pfeat-visual .alt{ opacity:1; }
+}
+.pfeat-visual picture{ position:absolute; inset:0; }
+
+/* pages projet : apparition des visuels */
+.js .pv.reveal{ transform:translateY(34px) scale(.975); transition-duration:.8s; }
+.js .pv.reveal.in{ transform:none; }
+
+/* pipeline qui s'allume étape par étape */
+.js .pipe li{ opacity:.25; transition:opacity .5s var(--ease), transform .5s var(--ease), background .5s, color .5s, border-color .5s; transition-delay:calc(var(--i,0) * .32s + .15s); transform:translateY(10px); }
+.js .pipe.in li{ opacity:1; transform:none; }
+.js .pipe li.is-ai{ background:var(--bg); color:var(--ink); border-color:var(--ink); }
+.js .pipe.in li.is-ai{ background:var(--pc); color:var(--pc-on); border-color:var(--pc); }
+.js .pipe li:not(:last-child)::after{ opacity:0; transition:opacity .3s; transition-delay:calc(var(--i,0) * .32s + .4s); }
+.js .pipe.in li:not(:last-child)::after{ opacity:1; }
+.js .pipe.reveal{ opacity:1; transform:none; }
+
+/* feuille de route qui se remplit */
+.roadmap-w{ position:relative; padding-top:22px; }
+.roadmap-w::before{ content:""; position:absolute; left:0; right:0; top:0; height:3px; border-radius:3px; background:var(--line); }
+.roadmap-w::after{ content:""; position:absolute; left:0; top:0; height:3px; width:100%; border-radius:3px; background:var(--pc); transform-origin:left; transform:scaleX(0); transition:transform 1.4s var(--ease) .2s; }
+.js .roadmap-w.in::after{ transform:scaleX(.1667); }
+.js .roadmap-w.reveal{ opacity:1; transform:none; }
+.js .roadmap-w li{ opacity:0; transform:translateY(16px); transition:opacity .5s var(--ease), transform .5s var(--ease); transition-delay:calc(var(--i,0) * .12s + .3s); }
+.js .roadmap-w.in li{ opacity:1; transform:none; }
+.roadmap-w li:first-child > .mono::before{ content:""; display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:var(--accent); vertical-align:1px; animation:pulse-now 1.6s ease-in-out infinite; }
+@keyframes pulse-now{ 50%{ box-shadow:0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); } }
+@media (max-width:900px){ .js .roadmap-w.in::after{ transform:scaleX(.1667); } }
+
+/* grand nom du pied de page */
+.js .foot-word.reveal{ opacity:1; transform:none; overflow:hidden; padding-bottom:.06em; }
+.fw-in{ display:inline-block; }
+.js .foot-word.reveal .fw-in{ transform:translateY(105%); transition:transform 1.1s var(--ease) .1s; }
+.js .foot-word.reveal.in .fw-in{ transform:none; }
+
+@media (prefers-reduced-motion:reduce){
+  .js .pipe li, .js .roadmap-w li, .js .foot-word.reveal .fw-in{ opacity:1 !important; transform:none !important; clip-path:none !important; translate:none !important; transition:none !important; }
+  .js .roadmap-w::after{ transform:scaleX(.1667); transition:none; }
+  .js .pipe li.is-ai{ background:var(--pc); color:var(--pc-on); }
+}

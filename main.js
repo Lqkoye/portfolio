@@ -48,11 +48,13 @@
     '.hero-kicker', '.hero-sub', '.topo-kicker', '.topo-text', '.reach-sub', '.reach-row', '.hero-facts', '.hero-actions', '.section-head', '.pindex li',
     '.link-arrow', '.skills-intro', '.skill', '.stats > div', '.pfeat', '.offduty',
     '.project-back', '.project-tags', '.project-hero-visual', '.project-block',
-    '.project-images > *', '.project-nav', '.about-grid > *', '.about-section', '.about-cta', '.reach-portrait'
+    '.project-images > *', '.project-nav', '.project-lead', '.pv', '.pb-wide', '.pipe', '.roadmap-w', '.foot-word', '.about-grid > *', '.about-section', '.about-cta', '.reach-portrait'
   ].join(',');
   document.querySelectorAll(auto).forEach(el => el.classList.add('reveal'));
   document.querySelectorAll('.reach-row').forEach(row => row.style.setProperty('--rd', `${[...row.parentElement.children].indexOf(row) * 0.08}s`));
 
+  document.querySelectorAll('.pgal').forEach(g => [...g.children].forEach((f, i) => f.style.setProperty('--rd', `${i * 0.12}s`)));
+  document.querySelectorAll('.pipe li, .roadmap-w li').forEach(li => li.style.setProperty('--i', [...li.parentElement.children].indexOf(li)));
   const targets = document.querySelectorAll('.reveal, [data-split], .hold, .topo');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {

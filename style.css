@@ -82,6 +82,9 @@ h3{ font-size:clamp(24px,2.3vw,32px); line-height:1.12; letter-spacing:-.025em; 
 .duo{ display:grid; gap:22px; }
 .duo a{ width:80%; text-decoration:none; }
 .duo a:first-child{ justify-self:end; }
+.duo .pic{ position:relative; display:block; }
+.duo .mark{ width:clamp(22px,2.05vw,30px); font-size:clamp(12px,1vw,14px); }
+.duo a:hover .mark{ scale:1.22; }
 .duo img{ width:100%; border-radius:var(--radius); box-shadow:0 0 0 1px rgba(20,20,20,.12); }
 .duo .kind{ margin-top:11px; color:var(--ink); }
 .duo .kind b{ font-weight:600; }

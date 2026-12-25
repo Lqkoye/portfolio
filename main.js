@@ -128,6 +128,48 @@
     apply(q === 'ux' || q === 'print' ? q : 'tous');
   }
 
+  /* ---------- la voie qui relie les projets, une couleur par métier ---------- */
+  const wallEl = $('.wall');
+  if (wallEl) {
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), box = document.createElement('li');
+    box.setAttribute('role', 'presentation'); box.className = 'gutter';
+    svg.setAttribute('class', 'gutter'); svg.setAttribute('aria-hidden', 'true');
+    box.append(svg); wallEl.append(box);
+    let pts = [], paths = [];
+    const grow = () => {
+      if (!pts.length) return;
+      const y = innerHeight * 0.68 - wallEl.getBoundingClientRect().top;
+      paths.forEach(([el, a, b]) => { const t = reduce ? 1 : Math.min(1, Math.max(0, (y - a) / (b - a))); el.style.strokeDashoffset = 1 - t; el.style.opacity = t > 0 ? 1 : 0; });
+      pts.forEach(q => q.el.classList.toggle('hit', reduce || y >= q.y));
+    };
+    const draw = () => {
+      svg.innerHTML = ''; $$('.gutter-hold', box).forEach(h => h.remove()); pts = []; paths = [];
+      if (innerWidth <= 760) return;
+      const w = wallEl.clientWidth, mid = w / 2;
+      const cards = $$(':scope > li[data-kind]:not([hidden]):not(.is-wide)', wallEl);
+      if (cards.length < 2) return;
+      cards.forEach((li, i) => {
+        const left = li.offsetLeft + li.offsetWidth / 2 < mid, t = $('.thumb', li);
+        const h = document.createElement('i');
+        const color = li.dataset.kind === 'ux' ? '#E8420A' : '#2A40E0';
+        h.className = `hold gutter-hold f${i % 3 + 1}`; h.style.setProperty('--h', color);
+        const x = mid + (left ? -11 : 11), y = li.offsetTop + t.offsetHeight / 2;
+        h.style.left = `${x}px`; h.style.top = `${y}px`; box.append(h);
+        pts.push({ x, y, color, el: h });
+      });
+      const add = (d, c, stroke) => { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', d); e.setAttribute('class', c); if (stroke) { e.setAttribute('pathLength', 1); e.style.stroke = stroke; e.style.strokeDasharray = 1; } svg.append(e); return e; };
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i], m = (a.y + b.y) / 2, d = `M${a.x},${a.y} C${a.x},${m} ${b.x},${m} ${b.x},${b.y}`;
+        add(d, 'g0'); paths.push([add(d, 'g1', b.color), a.y, b.y]);
+      }
+      grow();
+    };
+    addEventListener('scroll', grow, { passive: true });
+    addEventListener('resize', draw); addEventListener('load', draw);
+    document.fonts && document.fonts.ready.then(draw);
+    draw();
+  }
+
   /* ---------- parcours : la corde monte avec le défilement ---------- */
   const topo = $('.topo');
   if (topo) {
@@ -265,24 +307,46 @@
   if (page && page.style.getPropertyValue('--pc')) route.style.setProperty('--pc', page.style.getPropertyValue('--pc'));
   document.body.append(route);
   const holds = $$('a', route);
-  let ticking = false, wasTop = false, at = [];
+  let ticking = false, wasTop = false, at = [], now = null, nowT, scale = [[0, 0], [1, 1]];
+  const lift = p => { for (let i = 1; i < scale.length; i++) { const [a, x] = scale[i - 1], [b, y] = scale[i]; if (p <= b && b > a) return x + (y - x) * (p - a) / (b - a); } return 1; };
   const max = () => root.scrollHeight - innerHeight;
+  /* sommaire du projet, dessiné comme un topo */
+  const toc = $('.toc');
+  const drawToc = () => {
+    if (!toc || innerWidth <= 760) return;
+    const list = stops.filter(s => s.offsetParent && !s.matches('.top')), w = toc.clientWidth, n = list.length;
+    const X = i => i * w / Math.max(n, 3), Y = i => [16, 34, 10, 28, 14, 32][i % 6];
+    let d = `M13,${Y(0)}`;
+    for (let i = 1; i < n; i++) { const a = X(i - 1) + 13, b = X(i) + 13, m = (a + b) / 2; d += ` C${m},${Y(i - 1)} ${m},${Y(i)} ${b},${Y(i)}`; }
+    toc.innerHTML = `<svg aria-hidden="true"><path pathLength="1" d="${d}"/></svg>` + list.map((s, i) => `<a href="#${s.id}" style="--x:${X(i)}px;--y:${Y(i)}px"><i class="hold f${i % 3 + 1}"></i>${s.dataset.stop}</a>`).join('');
+  };
   const place = () => {
     const m = max();
     stops.forEach((s, i) => {
       holds[i].hidden = !s.offsetParent && getComputedStyle(s).position !== 'fixed';
       at[i] = m > 0 ? Math.min(1, Math.max(0, (s.getBoundingClientRect().top + scrollY - (100 + (parseFloat(getComputedStyle(s).scrollMarginTop) || 0))) / m)) : 0;
-      holds[i].style.setProperty('--at', at[i].toFixed(4));
     });
+    /* écart minimal entre deux prises, sinon elles se chevauchent en bas de page */
+    const vis = stops.map((_, i) => i).filter(i => !holds[i].hidden), gap = 0.062, pos = {};
+    vis.forEach((i, k) => { pos[i] = k ? Math.max(at[i], pos[vis[k - 1]] + gap) : at[i]; });
+    let lim = 1 - gap; [...vis].reverse().forEach(i => { pos[i] = Math.min(pos[i], lim); pos[i] = Math.max(0, pos[i]); lim = pos[i] - gap; holds[i].style.setProperty('--at', Math.max(0, pos[i]).toFixed(4)); });
+    /* la prise qui grimpe passe exactement par chaque prise */
+    scale = [[0, 0], ...vis.map(i => [at[i], pos[i]]), [1, 1]];
+    drawToc();
     climb();
   };
   const climb = () => {
     ticking = false;
     const m = max(), p = m > 0 ? Math.min(1, Math.max(0, scrollY / m)) : 0;
-    route.style.setProperty('--p', p.toFixed(4));
-    holds.forEach((h, i) => h.classList.toggle('hit', p >= at[i] - 0.004));
+    route.style.setProperty('--p', lift(p).toFixed(4));
+    let last = -1;
+    holds.forEach((h, i) => { const hit = p >= at[i] - 0.004; h.classList.toggle('hit', hit); if (hit && !h.hidden) last = i; });
+    if (last !== now) {
+      if (now !== null) { holds.forEach((h, i) => h.classList.toggle('now', i === last)); clearTimeout(nowT); nowT = setTimeout(() => holds.forEach(h => h.classList.remove('now')), 1300); }
+      now = last;
+    }
     const top = p > 0.995;
-    if (top !== wasTop) route.classList.toggle('top', top);
+    if (top !== wasTop) route.classList.toggle('is-end', top);
     wasTop = top;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(climb); } }, { passive: true });

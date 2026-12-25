@@ -14,14 +14,14 @@
 <meta property="og:title" content="grimpe.app, projet de Nans Jullien">
 <meta property="og:description" content="Reprise d&#x27;une appli de suivi de séances d&#x27;escalade : audit de l&#x27;existant et feuille de route.">
 <meta property="og:url" content="https://lqkoye.github.io/portfolio/projet-2.html">
-<meta property="og:image" content="https://lqkoye.github.io/portfolio/og-image.png?v=37">
+<meta property="og:image" content="https://lqkoye.github.io/portfolio/og-image.png?v=40">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lqkoye.github.io/portfolio/projet-2.html">
 <link rel="preload" href="fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 
@@ -39,18 +39,19 @@
   </nav>
 </header>
 
-<main id="contenu" style="--pc:#2A40E0">
-  <header class="top" data-stop="En bref" style="--pc:#2A40E0;--on:#FAFAF7">
+<main id="contenu" style="--pc:#E8420A">
+  <header class="top" data-stop="En bref" style="--on:#141414">
     <a href="index.html#projets" class="back">Tous les projets</a>
     <h1>grimpe.app</h1>
-    <p class="lead">Nobbo est une appli de bloc faite par des amis de ma salle. Avec leur accord, je la reprends pour Android et pour toutes les salles. Projet personnel en cours, 2026.</p>
+    <p class="lead">Nobbo est une appli de bloc faite par des amis de ma salle. Avec leur accord, je la reprends pour Android et pour toutes les salles.</p>
+    <p class="kind">UX/UI, projet personnel en cours, 2026</p>
     <dl class="brief"><div><dt>Le problème</dt><dd>Une appli appréciée et bien avancée (version 202, environ 12 000 lignes), mais pensée pour l’iPhone et une seule salle.</dd></div><div><dt>Mon rôle</dt><dd>L’audit, les décisions, la feuille de route et la refonte.</dd></div><div><dt>Les outils</dt><dd>Figma, Claude Code et Supabase.</dd></div><div><dt>Où ça en est</dt><dd>Le serveur est reconstruit et une version Android se construit à chaque mise à jour. Ensuite, les cotations.</dd></div></dl>
     <div class="mode" role="group" aria-label="Niveau de détail"><button type="button" data-mode="bref" aria-pressed="false">En bref</button><button type="button" data-mode="detail" aria-pressed="true">En détail</button></div>
   </header>
   <div class="case">
   <section class="audit-wrap" data-stop="L'audit"><h2>L’audit, écran par écran</h2><p>Touche un repère ou un constat pour voir ma décision. Les trois derniers ne se voient pas sur ces captures.</p><div class="audit"><figure class="audit-img"><div class="pic" style="view-transition-name:pv-projet-2"><picture><source type="image/webp" srcset="img/p/grimpe-nobbo-640.webp 640w, img/p/grimpe-nobbo-960.webp 960w, img/p/grimpe-nobbo-1280.webp 1280w, img/p/grimpe-nobbo-1600.webp 1600w, img/p/grimpe-nobbo-2000.webp 2000w, img/p/grimpe-nobbo-2400.webp 2400w" sizes="(max-width: 760px) calc(100vw - 44px), 700px"><img src="img/p/grimpe-nobbo-1600.jpg" width="2460" height="1688" alt="Trois écrans de Nobbo : le fil, la séance en cours et les statistiques" decoding="async"></picture><button type="button" class="pin" data-id="1" style="--x:23.5%;--y:36%" aria-pressed="false" aria-label="Constat 1 : On ne comprend pas d&#x27;où sort le score sur 100.">1</button><button type="button" class="pin" data-id="2" style="--x:50.5%;--y:71.4%" aria-pressed="false" aria-label="Constat 2 : Noter par couleurs ne marche que dans une salle.">2</button><button type="button" class="pin" data-id="3" style="--x:10.8%;--y:87.6%" aria-pressed="false" aria-label="Constat 3 : L&#x27;onglet Communauté est vide si on n&#x27;a pas de salle.">3</button></div><figcaption>Nobbo, conçue par l’équipe d’origine. Les repères sont les miens.</figcaption></figure><ol class="finds"><li data-id="1" class=is-pin><button type="button" aria-expanded="false" aria-controls="rep1"><i>1</i><span>On ne comprend pas d’où sort le score sur 100.</span></button><div class="ans" id="rep1"><p>Montrer ce qui l’a fait monter ou baisser.</p></div></li><li data-id="2" class=is-pin><button type="button" aria-expanded="false" aria-controls="rep2"><i>2</i><span>Noter par couleurs ne marche que dans une salle.</span></button><div class="ans" id="rep2"><p>Un niveau commun en interne, affiché en Fontainebleau, en V ou aux couleurs de la salle.</p></div></li><li data-id="3" class=is-pin><button type="button" aria-expanded="false" aria-controls="rep3"><i>3</i><span>L’onglet Communauté est vide si on n’a pas de salle.</span></button><div class="ans" id="rep3"><p>Le remplacer par Agenda ou Défis dans ce cas.</p></div></li><li data-id="4"><button type="button" aria-expanded="false" aria-controls="rep4"><i>4</i><span>Sur Android, le bouton retour du téléphone ferme l’appli au lieu de revenir en arrière.</span></button><div class="ans" id="rep4"><p>À corriger en premier : c’est ce que les testeurs verraient tout de suite.</p></div></li><li data-id="5"><button type="button" aria-expanded="false" aria-controls="rep5"><i>5</i><span>Certains boutons prévus pour l’iPhone (Apple Santé, widgets, carte) ne font rien.</span></button><div class="ans" id="rep5"><p>Les masquer ou les remplacer par l’équivalent Android.</p></div></li><li data-id="6"><button type="button" aria-expanded="false" aria-controls="rep6"><i>6</i><span>Une nouvelle cotation serait perdue au fond des réglages.</span></button><div class="ans" id="rep6"><p>Faire choisir la salle et la cotation au premier lancement.</p></div></li></ol></div></section><section class="block detail" data-stop="Mes choix"><h2>Mes choix</h2><div class="txt"><p>Je garde le code existant plutôt que de tout réécrire, ce qui prendrait des mois.</p><p>Les cotations passent avant la refonte graphique : elles changent l’écran de séance, et je n’ai pas envie de le dessiner deux fois.</p><p>Chaque phase a un critère de fin, pour savoir quand passer à la suite.</p></div></section><section class="wide detail" data-stop="La suite"><h2>La suite</h2><ol class="phases"><li><strong>Fondation<small>Phase 0, en cours</small></strong><span>Mon serveur, l’appli Android construite automatiquement, les notifications.</span><span><b>Fini quand :</b> mes amis installent l’appli et leurs séances se synchronisent.</span></li><li><strong>Nettoyage<small>Phase 1</small></strong><span>Bouton retour, code iPhone retiré, tests du score, export CSV.</span><span><b>Fini quand :</b> plus aucun bouton ne tourne dans le vide.</span></li><li><strong>Cotations<small>Phase 2</small></strong><span>Fontainebleau, V ou couleurs, avec des circuits partagés par salle.</span><span><b>Fini quand :</b> une séance se note avec le vrai circuit de la salle.</span></li><li><strong>Refonte UX<small>Phase 3</small></strong><span>Design system, écran de séance, premier lancement, score expliqué.</span><span><b>Fini quand :</b> 5 grimpeurs l’ont testée sans aide.</span></li><li><strong>Entraînement<small>Phase 4</small></strong><span>Poutre guidée, suivi des douleurs relié à la charge, Health Connect.</span><span><b>Fini quand :</b> l’appli est sur le Play Store.</span></li><li><strong>Plus loin<small>Phase 5</small></strong><span>Mode voie, blocs de la salle, vidéo analysée par Climbing Analyzer.</span><span>L’ordre dépendra des retours des testeurs.</span></li></ol></section><section class="block detail" data-stop="Le design"><h2>Le design</h2><div class="txt"><p>Il avance en parallèle dans Figma : entretiens avec les grimpeurs, audit des écrans, nom et identité, design system, puis les maquettes des cotations, de la séance et de l’accueil.</p></div></section><section class="block detail" data-stop="La santé"><h2>La santé</h2><div class="txt"><p>Health Connect permettrait de lire les données des applis santé Android, mais pour la grimpe c’est un bonus. Le suivi des douleurs relié à la charge d’entraînement me paraît plus utile : il peut alerter avant la blessure.</p></div></section>
   </div>
-  <a class="next" href="projet-3.html" style="--nc:#E8420A;--no:#141414" data-cursor="Ouvrir"><small>Projet suivant</small><span class="big">Workflow UX/UI</span></a>
+  <a class="next" href="projet-3.html" ><small>Projet suivant</small><span class="big">Workflow UX/UI</span><i class="hold" style="--h:#E8420A" aria-hidden="true"></i></a>
 </main>
 
 <footer class="foot">
@@ -68,6 +69,6 @@
   <p class="foot-copy">© 2026 Nans Jullien</p>
 </footer>
 
-<script src="main.js?v=37" defer></script>
+<script src="main.js?v=40" defer></script>
 </body>
 </html>

@@ -41,7 +41,7 @@
   });
   $$('.row-imgs').forEach(g => [...g.children].forEach((f, i) => f.style.setProperty('--rd', `${i * 0.13}s`)));
   $$('.steps li, .phases li').forEach(li => li.style.setProperty('--i', [...li.parentElement.children].indexOf(li)));
-  const targets = $$('h1, main h2, .reveal, .steps, .phases, .pile, .foot-word');
+  const targets = $$('h1, main h2, .reveal, .steps, .phases, .foot-word');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
     targets.forEach(el => io.observe(el));
@@ -95,65 +95,6 @@
       clearTimeout(t); t = setTimeout(() => { b.textContent = label; b.classList.remove('is-ok'); }, 2200);
     });
   });
-
-  /* ---------- visuels à déplacer ---------- */
-  const pile = $('.pile');
-  if (pile) {
-    let top = 10;
-    $$('.card', pile).forEach(c => {
-      let sx = 0, sy = 0, x = 0, y = 0, moved = false, down = false;
-      c.addEventListener('dragstart', e => e.preventDefault());
-      c.addEventListener('pointerdown', e => {
-        if (e.button || e.pointerType === 'touch') return;
-        down = true; moved = false; sx = e.clientX - x; sy = e.clientY - y;
-        c.setPointerCapture(e.pointerId);
-        c.style.setProperty('--z', ++top);
-      });
-      c.addEventListener('pointermove', e => {
-        if (!down) return;
-        const nx = e.clientX - sx, ny = e.clientY - sy;
-        if (!moved && Math.hypot(nx - x, ny - y) < 5) return;
-        moved = true; x = nx; y = ny;
-        c.classList.add('is-drag'); pile.classList.add('was-moved');
-        c.style.setProperty('--dx', `${x}px`); c.style.setProperty('--dy', `${y}px`);
-      });
-      const up = () => { down = false; c.classList.remove('is-drag'); };
-      c.addEventListener('pointerup', up);
-      c.addEventListener('pointercancel', up);
-      c.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } });
-    });
-  }
-
-  /* ---------- bandeau ---------- */
-  const tapes = $('.tapes');
-  if (tapes && !reduce) {
-    tapes.classList.add('is-live');
-    const track = $('.tape-track', tapes);
-    let x = 0, half = track.scrollWidth / 2, lastY = scrollY, vel = 0, dir = 1, visible = true, raf = 0;
-    const measure = () => { half = track.scrollWidth / 2; };
-    addEventListener('resize', measure);
-    document.fonts && document.fonts.ready.then(measure);
-    const run = () => {
-      if (!visible) { raf = 0; return; }
-      const dy = scrollY - lastY; lastY = scrollY;
-      if (dy) dir = dy > 0 ? 1 : -1;
-      vel += (Math.abs(dy) - vel) * 0.1;
-      x -= (0.6 + Math.min(vel, 60) * 0.18) * dir;
-      if (x <= -half) x += half;
-      if (x > 0) x -= half;
-      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
-      raf = requestAnimationFrame(run);
-    };
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) { lastY = scrollY; raf = requestAnimationFrame(run); } }).observe(tapes);
-  }
-
-  /* ---------- ce que je fais : chaque ligne montre son projet ---------- */
-  const rows = $$('.does-list a'), views = $$('.does-view picture');
-  if (rows.length) {
-    const show = i => { rows.forEach((r, k) => r.classList.toggle('on', k === i)); views.forEach((v, k) => v.classList.toggle('on', k === i)); };
-    rows.forEach((r, i) => { r.addEventListener('mouseenter', () => show(i)); r.addEventListener('focus', () => show(i)); });
-    show(0);
-  }
 
   /* ---------- filtre des projets, mémorisé dans l'adresse ---------- */
   const filter = $('.filter');
@@ -260,14 +201,6 @@
     f.focus();
   }));
 
-  /* ---------- Collection Couleurs : la page prend la couleur du livre ---------- */
-  const shades = $('.shades');
-  if (shades) $$('button', shades).forEach(b => b.addEventListener('click', () => {
-    const t = $('.top');
-    t.style.setProperty('--pc', b.dataset.c); t.style.setProperty('--on', b.dataset.on);
-    $$('button', shades).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  }));
-
   /* ---------- agrandir les images, jamais au-delà de leur définition ---------- */
   const zooms = $$('.zoom');
   if (zooms.length && window.HTMLDialogElement) {
@@ -301,12 +234,11 @@
     d.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
   }
 
-  /* ---------- curseur : dit ce qui va se passer ---------- */
+  /* ---------- curseur ---------- */
   if (!reduce && mouse) {
     const c = document.createElement('div');
-    c.className = 'cursor'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<span></span>';
+    c.className = 'cursor'; c.setAttribute('aria-hidden', 'true');
     document.body.append(c);
-    const lab = $('span', c);
     let tx = 0, ty = 0, kx = 0, ky = 0, raf = 0;
     const glide = () => {
       kx += (tx - kx) * 0.24; ky += (ty - ky) * 0.24;
@@ -319,12 +251,7 @@
       if (!raf) raf = requestAnimationFrame(glide);
     }, { passive: true });
     document.addEventListener('mouseleave', () => c.classList.remove('on'));
-    document.addEventListener('mouseover', e => {
-      const l = e.target.closest('[data-cursor]'), a = e.target.closest('a, button');
-      if (l) lab.textContent = l.dataset.cursor;
-      c.classList.toggle('has-label', !!l);
-      c.classList.toggle('is-hover', !l && !!a);
-    });
+    document.addEventListener('mouseover', e => c.classList.toggle('is-hover', !!e.target.closest('a, button')));
   }
 
   /* ---------- la voie : une prise par section ---------- */
@@ -334,6 +261,8 @@
   route.innerHTML = '<span class="route-done"></span>' +
     stops.map((s, i) => { if (!s.id) s.id = `s${i + 1}`; return `<a href="#${s.id}" style="--hr:${i * 70}deg"><i></i><span>${s.dataset.stop}</span></a>`; }).join('') +
     '<span class="route-climber"></span>';
+  const page = $('main');
+  if (page && page.style.getPropertyValue('--pc')) route.style.setProperty('--pc', page.style.getPropertyValue('--pc'));
   document.body.append(route);
   const holds = $$('a', route);
   let ticking = false, wasTop = false, at = [];
@@ -342,7 +271,7 @@
     const m = max();
     stops.forEach((s, i) => {
       holds[i].hidden = !s.offsetParent && getComputedStyle(s).position !== 'fixed';
-      at[i] = m > 0 ? Math.min(1, Math.max(0, (s.getBoundingClientRect().top + scrollY - (s.matches('main > section') ? 0 : 100)) / m)) : 0;
+      at[i] = m > 0 ? Math.min(1, Math.max(0, (s.getBoundingClientRect().top + scrollY - (100 + (parseFloat(getComputedStyle(s).scrollMarginTop) || 0))) / m)) : 0;
       holds[i].style.setProperty('--at', at[i].toFixed(4));
     });
     climb();

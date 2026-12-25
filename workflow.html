@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow UX/UI, un outil de Nans Jullien</title>
+<meta name="description" content="Outil de méthode UX/UI en six phases, par Nans Jullien.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --bg:#FAFAF7; --surface:#FFFFFF; --ink:#141414; --body:#3A3A37; --dim:#6E6E68; --line:#E2E1DA;
+  --accent:#E8420A; --accent-t:#C2370A; --accent-soft:#FDEDE6; --cobalt:#2A40E0; --rose:#F3A7C4;
+  --radius:8px;
+  --display:'Fraunces',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif; --mono:var(--sans);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){ --bg:#121211; --surface:#1B1B19; --ink:#F2F1EC; --body:#CFCEC7; --dim:#9A9991; --line:#2E2E2B; --accent-soft:#2A1A12; --accent-t:#FF7A45; }
+}
+:root[data-theme="dark"]{ --bg:#121211; --surface:#1B1B19; --ink:#F2F1EC; --body:#CFCEC7; --dim:#9A9991; --line:#2E2E2B; --accent-soft:#2A1A12; --accent-t:#FF7A45; }
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.5; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+.mono{ font-size:13px; }
+em{ font-style:italic; color:var(--accent); font-weight:500; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+
+/* barre du haut */
+.top{ display:flex; align-items:center; justify-content:space-between; gap:24px; padding:20px 32px; border-bottom:1px solid var(--ink); flex-wrap:wrap; }
+.brand{ display:flex; align-items:baseline; gap:14px; }
+.brand h1{ font-family:var(--display); font-weight:600; font-size:26px; letter-spacing:-.02em; font-variation-settings:'opsz' 60; }
+.brand .mono{ color:var(--dim); }
+.types{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.types .mono{ color:var(--dim); margin-right:6px; }
+.chip{ padding:7px 13px; border-radius:999px; border:1px solid var(--line); font-size:13px; background:var(--surface); transition:border-color .2s, background .2s; }
+.chip:hover{ border-color:var(--ink); }
+.chip[aria-pressed="true"]{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.total{ text-align:right; }
+.total strong{ display:block; font-family:var(--display); font-size:28px; font-weight:600; line-height:1; letter-spacing:-.02em; }
+.total .mono{ color:var(--dim); }
+
+/* mise en page */
+.layout{ display:grid; grid-template-columns:290px 1fr; min-height:calc(100vh - 80px); }
+.side{ border-right:1px solid var(--line); padding:28px 24px; display:flex; flex-direction:column; gap:28px; }
+.progress-big{ font-family:var(--display); font-size:56px; font-weight:600; line-height:.9; letter-spacing:-.04em; }
+.progress-big span{ font-size:24px; color:var(--dim); }
+.bar{ height:6px; background:var(--line); border-radius:999px; overflow:hidden; }
+.bar i{ display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .4s; }
+.phase-list{ list-style:none; display:flex; flex-direction:column; gap:2px; }
+.phase-btn{ width:100%; display:grid; grid-template-columns:28px 1fr auto; gap:6px 10px; align-items:center; text-align:left; padding:11px 12px; border-radius:var(--radius); transition:background .2s; }
+.phase-btn:hover{ background:var(--surface); }
+.phase-btn[aria-current="true"]{ background:var(--surface); box-shadow:inset 3px 0 0 var(--accent); }
+.phase-btn .n{ color:var(--accent-t); }
+.phase-btn .name{ font-weight:600; }
+.phase-btn .d{ color:var(--dim); }
+.phase-btn .bar{ grid-column:2 / 4; height:3px; }
+.side-k{ color:var(--dim); margin-bottom:10px; }
+.reset{ margin-top:auto; align-self:flex-start; color:var(--dim); border-bottom:1px solid var(--line); padding-bottom:2px; }
+.reset:hover{ color:var(--ink); }
+
+/* contenu principal */
+main{ padding:32px 40px 60px; max-width:1100px; }
+.tabs{ display:flex; gap:4px; margin-bottom:28px; border-bottom:1px solid var(--line); }
+.tab{ padding:10px 14px; font-weight:500; color:var(--dim); border-bottom:2px solid transparent; margin-bottom:-1px; }
+.tab[aria-selected="true"]{ color:var(--ink); border-color:var(--accent); }
+.ph-head{ display:grid; grid-template-columns:auto 1fr; gap:4px 24px; align-items:end; margin-bottom:24px; }
+.ph-n{ font-family:var(--display); font-style:italic; font-weight:500; font-size:84px; line-height:.8; color:var(--accent); grid-row:1 / 3; }
+.ph-title{ font-family:var(--display); font-weight:600; font-size:40px; line-height:1; letter-spacing:-.025em; font-variation-settings:'opsz' 60; }
+.ph-tag{ color:var(--body); font-size:16px; }
+.meta{ display:flex; gap:28px; flex-wrap:wrap; padding:16px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); margin-bottom:28px; }
+.meta .mono{ color:var(--dim); display:block; margin-bottom:4px; }
+.livr{ display:flex; gap:6px; flex-wrap:wrap; }
+.tag{ font-size:12.5px; padding:4px 10px; border-radius:999px; background:var(--surface); border:1px solid var(--line); }
+
+.steps{ display:flex; flex-direction:column; gap:14px; }
+.step{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; }
+.step-head{ display:flex; justify-content:space-between; gap:16px; align-items:baseline; margin-bottom:12px; }
+.step-head h3{ font-family:var(--display); font-size:21px; font-weight:600; letter-spacing:-.01em; }
+.step-head .mono{ color:var(--dim); white-space:nowrap; }
+.checks{ list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:2px 20px; }
+.checks label{ display:flex; gap:10px; align-items:flex-start; padding:6px 0; cursor:pointer; font-size:14.5px; }
+.checks input{ appearance:none; flex:none; width:17px; height:17px; margin-top:2px; border:1.5px solid var(--dim); border-radius:4px; display:grid; place-items:center; cursor:pointer; }
+.checks input:checked{ background:var(--accent); border-color:var(--accent); }
+.checks input:checked::after{ content:""; width:8px; height:4px; border:2px solid #fff; border-top:0; border-right:0; transform:rotate(-45deg) translate(1px,-1px); }
+.checks input:checked + span{ color:var(--dim); text-decoration:line-through; }
+.methods{ display:flex; gap:6px; flex-wrap:wrap; margin-top:14px; }
+.methods .mono{ color:var(--dim); align-self:center; margin-right:4px; }
+.ai-toggle{ margin-top:14px; display:inline-flex; align-items:center; gap:8px; color:var(--accent-t); font-weight:600; font-size:14px; }
+.ai-toggle .arr{ transition:transform .25s; }
+.ai-toggle[aria-expanded="true"] .arr{ transform:rotate(90deg); }
+.ai{ margin-top:10px; padding:14px 16px; background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0; }
+.ai[hidden]{ display:none; }
+.ai ul{ list-style:none; display:flex; flex-direction:column; gap:6px; }
+.ai li{ font-size:14.5px; padding-left:16px; position:relative; }
+.ai li::before{ content:""; position:absolute; left:0; top:.6em; width:7px; height:7px; border-radius:42% 58% 63% 37% / 45% 41% 59% 55%; background:var(--accent); }
+
+/* planning */
+.gantt{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; }
+.g-scale{ display:grid; margin-left:170px; margin-bottom:8px; color:var(--dim); }
+.g-row{ display:grid; grid-template-columns:170px 1fr; align-items:center; padding:9px 0; border-top:1px solid var(--line); }
+.g-row .lab{ font-weight:600; }
+.g-row .lab .mono{ color:var(--accent-t); margin-right:8px; }
+.g-track{ position:relative; height:30px; }
+.g-bar{ position:absolute; top:0; height:100%; border-radius:6px; background:var(--ink); color:var(--bg); font-size:12px; display:flex; align-items:center; padding:0 10px; white-space:nowrap; overflow:hidden; }
+.g-bar.done{ background:var(--accent); }
+.g-note{ margin-top:16px; color:var(--dim); font-size:13.5px; }
+
+.back-site{ color:var(--dim); font-size:13px; text-underline-offset:3px; }
+:root.is-embed .back-site{ display:none; }
+@media (max-width:900px){
+  .layout{ grid-template-columns:1fr; }
+  .side{ border-right:0; border-bottom:1px solid var(--line); }
+  main{ padding:24px 16px 48px; }
+  .top{ padding:16px; }
+  .checks{ grid-template-columns:1fr; }
+  .ph-n{ font-size:60px; }
+  .ph-title{ font-size:30px; }
+  .g-row{ grid-template-columns:110px 1fr; }
+  .g-scale{ margin-left:110px; }
+}
+@media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><h1>Workflow <em>UX/UI</em></h1><a class="back-site" href="projet-3.html">Retour au portfolio</a></div>
+  <div class="types" role="group" aria-label="Type de projet"><span class="mono">Projet</span><span id="types"></span></div>
+  <div class="total"><span class="mono">Durée estimée</span><strong id="total"></strong></div>
+</header>
+<div class="layout">
+  <aside class="side">
+    <div>
+      <p class="mono side-k">Avancement global</p>
+      <p class="progress-big" id="pct"></p>
+      <div class="bar" style="margin-top:12px"><i id="pctbar"></i></div>
+    </div>
+    <nav aria-label="Phases"><p class="mono side-k">Phases</p><ul class="phase-list" id="phases"></ul></nav>
+    <button class="reset mono" id="reset" type="button">Réinitialiser les checklists</button>
+  </aside>
+  <main>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-steps" aria-selected="true" type="button">Étapes</button>
+      <button class="tab" role="tab" id="tab-plan" aria-selected="false" type="button">Planning</button>
+    </div>
+    <section id="view"></section>
+  </main>
+</div>
+<script>
+if (window.self !== window.top) document.documentElement.classList.add('is-embed');
+const TYPES = [
+  { id:'landing', label:'Landing page', mult:.4 },
+  { id:'site', label:'Site web', mult:1 },
+  { id:'webapp', label:'Web app', mult:1.8 },
+  { id:'mobile', label:'App mobile', mult:2.2 },
+  { id:'ds', label:'Design system', mult:2.5 },
+];
+const PHASES = [
+  { n:'01', name:'Découvrir', tag:'Comprendre avant de créer.', days:3,
+    livr:['Brief clarifié','Guide d’entretien','Synthèse de recherche','Personas'],
+    steps:[
+      { t:'Cadrer le brief', d:'0,5 j', checks:['Objectifs business écrits','Contraintes techniques et légales listées','Parties prenantes identifiées','Critères de réussite définis'],
+        methods:['Kick-off','Jobs-to-be-done'], ai:['Reformuler le brief et lister les zones floues à clarifier','Préparer les questions du kick-off à partir du brief'] },
+      { t:'Recherche utilisateurs', d:'2 j', checks:['Profils à interroger choisis','Guide d’entretien validé','Entretiens menés et enregistrés','Verbatims retranscrits'],
+        methods:['Entretiens','Observation','Empathy map'], ai:['Rédiger un premier guide d’entretien neutre, sans questions orientées','Regrouper les verbatims retranscrits par thème'] },
+      { t:'Analyse de l’existant', d:'0,5 j', checks:['Parcours actuel cartographié','Produits concurrents testés','Conventions du secteur relevées'],
+        methods:['Benchmark','Audit heuristique'], ai:['Résumer les parcours concurrents et repérer les conventions communes'] },
+    ]},
+  { n:'02', name:'Définir', tag:'Choisir le bon problème.', days:2,
+    livr:['Parcours utilisateur','Questions « Comment pourrions-nous »','Priorités'],
+    steps:[
+      { t:'Synthèse de la recherche', d:'1 j', checks:['Insights regroupés','Problèmes reformulés côté utilisateur','Hypothèses à valider notées'],
+        methods:['Affinity mapping','FigJam'], ai:['Proposer un premier regroupement des notes, à corriger à la main','Repérer les biais ou les généralisations dans la synthèse'] },
+      { t:'Parcours et priorités', d:'1 j', checks:['Parcours actuel annoté (douleurs, émotions)','Questions « Comment pourrions-nous » écrites','Priorisation impact / effort faite'],
+        methods:['Journey map','MoSCoW','Impact / effort'], ai:['Générer des questions « Comment pourrions-nous » à partir des douleurs'] },
+    ]},
+  { n:'03', name:'Idéer', tag:'Explorer large avant de choisir.', days:2,
+    livr:['Architecture de l’information','User flows','Esquisses'],
+    steps:[
+      { t:'Architecture de l’information', d:'1 j', checks:['Arborescence dessinée','Libellés testés (tri de cartes)','Navigation principale choisie'],
+        methods:['Tri de cartes','Arborescence'], ai:['Comparer plusieurs arborescences et leurs compromis'] },
+      { t:'Flows et esquisses', d:'1 j', checks:['Parcours nominal dessiné','Cas d’erreur et cas limites couverts','Plusieurs pistes esquissées'],
+        methods:['User flow','Crazy 8'], ai:['Lister les cas limites oubliés dans un flow'] },
+    ]},
+  { n:'04', name:'Concevoir', tag:'Du wireframe à l’interface.', days:5,
+    livr:['Wireframes','UI haute fidélité','Prototype'],
+    steps:[
+      { t:'Wireframes', d:'1,5 j', checks:['Écrans clés en basse fidélité','Hiérarchie de l’information validée','Retours de l’équipe intégrés'],
+        methods:['Wireframes','Revue d’équipe'], ai:['Rédiger une première version des textes d’interface'] },
+      { t:'UI haute fidélité', d:'2,5 j', checks:['Composants du design system réutilisés','États vides, erreurs et chargement conçus','Contrastes vérifiés (AA)','Version mobile prête'],
+        methods:['Design system','Figma'], ai:['Relire les textes d’interface : clarté, longueur, ton','Vérifier les contrastes et les tailles de cible'] },
+      { t:'Prototype', d:'1 j', checks:['Parcours clés cliquables','Prototype partagé pour le test'],
+        methods:['Prototype Figma','Prototype codé'], ai:['Prototyper un composant fonctionnel avec Claude Code quand Figma ne suffit pas'] },
+    ]},
+  { n:'05', name:'Tester', tag:'Vérifier avec de vrais utilisateurs.', days:2,
+    livr:['Protocole de test','Rapport et corrections'],
+    steps:[
+      { t:'Protocole et sessions', d:'1,5 j', checks:['Tâches et scénarios écrits','Participants recrutés','Sessions menées et notées'],
+        methods:['Test modéré','Pensée à voix haute'], ai:['Écrire un protocole de test à partir des hypothèses','Synthétiser les notes de session par problème'] },
+      { t:'Itérations', d:'0,5 j', checks:['Problèmes classés par gravité','Corrections intégrées aux maquettes'],
+        methods:['Grille de gravité'], ai:['Proposer un ordre de correction selon la gravité et l’effort'] },
+    ]},
+  { n:'06', name:'Livrer', tag:'Une passation sans perte.', days:2,
+    livr:['Specs annotées','Tokens et composants','Recette'],
+    steps:[
+      { t:'Specs et passation', d:'1 j', checks:['Maquettes annotées (espacements, états, comportements)','Tokens et composants à jour','Réunion de passation faite'],
+        methods:['Dev mode','Design tokens'], ai:['Générer la documentation des composants à partir des maquettes'] },
+      { t:'Recette design', d:'1 j', checks:['Écarts maquette / rendu relevés','Accessibilité vérifiée','Corrections validées'],
+        methods:['QA design'], ai:['Préparer une checklist de recette adaptée au projet'] },
+    ]},
+];
+
+const KEY = 'workflow-uxui-v1';
+let state = { type:'webapp', phase:0, tab:'steps', checks:{} };
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) state = { ...state, ...s }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const mult = () => TYPES.find(t => t.id === state.type).mult;
+const daysOf = p => Math.max(.5, Math.round(p.days * mult() * 2) / 2);
+const fmt = d => (Number.isInteger(d) ? d : d.toString().replace('.', ',')) + ' j';
+const ck = (pi, si, ci) => `${pi}-${si}-${ci}`;
+const phasePct = pi => {
+  let tot = 0, ok = 0;
+  PHASES[pi].steps.forEach((s, si) => s.checks.forEach((_, ci) => { tot++; if (state.checks[ck(pi, si, ci)]) ok++; }));
+  return tot ? ok / tot : 0;
+};
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+function renderTop(){
+  document.getElementById('types').innerHTML = TYPES.map(t =>
+    `<button class="chip" type="button" data-type="${t.id}" aria-pressed="${t.id === state.type}">${t.label}</button>`).join('');
+  const total = PHASES.reduce((a, p) => a + daysOf(p), 0);
+  document.getElementById('total').textContent = `${fmt(total)} soit ~${Math.ceil(total / 5)} sem.`;
+  let tot = 0, ok = 0;
+  PHASES.forEach((p, pi) => p.steps.forEach((s, si) => s.checks.forEach((_, ci) => { tot++; if (state.checks[ck(pi, si, ci)]) ok++; })));
+  const pct = Math.round(ok / tot * 100);
+  document.getElementById('pct').innerHTML = `${pct}<span>%</span>`;
+  document.getElementById('pctbar').style.width = pct + '%';
+  document.getElementById('phases').innerHTML = PHASES.map((p, pi) => `
+    <li><button class="phase-btn" type="button" data-phase="${pi}" aria-current="${pi === state.phase && state.tab === 'steps'}">
+      <span class="mono n">${p.n}</span><span class="name">${p.name}</span><span class="mono d">${fmt(daysOf(p))}</span>
+      <span class="bar"><i style="width:${Math.round(phasePct(pi) * 100)}%"></i></span>
+    </button></li>`).join('');
+  document.getElementById('tab-steps').setAttribute('aria-selected', state.tab === 'steps');
+  document.getElementById('tab-plan').setAttribute('aria-selected', state.tab === 'plan');
+}
+
+function renderSteps(){
+  const pi = state.phase, p = PHASES[pi];
+  return `
+    <div class="ph-head"><span class="ph-n">${p.n}</span><h2 class="ph-title">${p.name}</h2><p class="ph-tag">${p.tag}</p></div>
+    <div class="meta">
+      <div><span class="mono">Durée</span>${fmt(daysOf(p))}</div>
+      <div><span class="mono">Étapes</span>${p.steps.length}</div>
+      <div><span class="mono">Livrables</span><div class="livr">${p.livr.map(l => `<span class="tag">${esc(l)}</span>`).join('')}</div></div>
+    </div>
+    <div class="steps">${p.steps.map((s, si) => `
+      <article class="step">
+        <div class="step-head"><h3>${esc(s.t)}</h3><span class="mono">${fmt(Math.max(.5, Math.round(parseFloat(s.d.replace(',', '.')) * mult() * 2) / 2))}</span></div>
+        <ul class="checks">${s.checks.map((c, ci) => {
+          const id = ck(pi, si, ci);
+          return `<li><label><input type="checkbox" data-check="${id}" ${state.checks[id] ? 'checked' : ''}><span>${esc(c)}</span></label></li>`;
+        }).join('')}</ul>
+        <div class="methods"><span class="mono">Méthodes</span>${s.methods.map(m => `<span class="tag">${esc(m)}</span>`).join('')}</div>
+        <button class="ai-toggle" type="button" aria-expanded="false" aria-controls="ai-${pi}-${si}"><span class="arr">›</span> Avec l’IA</button>
+        <div class="ai" id="ai-${pi}-${si}" hidden><ul>${s.ai.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>
+      </article>`).join('')}
+    </div>`;
+}
+
+function renderPlan(){
+  const ds = PHASES.map(daysOf), total = ds.reduce((a, b) => a + b, 0);
+  const weeks = Math.ceil(total / 5);
+  let start = 0;
+  const rows = PHASES.map((p, pi) => {
+    const left = start / (weeks * 5) * 100, w = ds[pi] / (weeks * 5) * 100; start += ds[pi];
+    const done = phasePct(pi) === 1;
+    return `<div class="g-row"><span class="lab"><span class="mono">${p.n}</span>${p.name}</span>
+      <div class="g-track"><span class="g-bar ${done ? 'done' : ''}" style="left:${left}%;width:${w}%">${fmt(ds[pi])}</span></div></div>`;
+  }).join('');
+  const scale = Array.from({ length: weeks }, (_, i) => `<span class="mono">S${i + 1}</span>`).join('');
+  return `
+    <div class="ph-head"><h2 class="ph-title">Planning</h2><p class="ph-tag">${TYPES.find(t => t.id === state.type).label}, ${fmt(total)} sur ${weeks} semaine${weeks > 1 ? 's' : ''}.</p></div>
+    <div class="gantt">
+      <div class="g-scale" style="grid-template-columns:repeat(${weeks},1fr)">${scale}</div>
+      ${rows}
+      <p class="g-note">Estimation indicative : la durée de base de chaque phase est multipliée selon le type de projet. Une phase passe en orange quand sa checklist est terminée.</p>
+    </div>`;
+}
+
+function render(){
+  renderTop();
+  document.getElementById('view').innerHTML = state.tab === 'plan' ? renderPlan() : renderSteps();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-type]'); if (t) { state.type = t.dataset.type; save(); render(); return; }
+  const ph = e.target.closest('[data-phase]'); if (ph) { state.phase = +ph.dataset.phase; state.tab = 'steps'; save(); render(); return; }
+  const ai = e.target.closest('.ai-toggle');
+  if (ai) { const open = ai.getAttribute('aria-expanded') !== 'true'; ai.setAttribute('aria-expanded', open); document.getElementById(ai.getAttribute('aria-controls')).hidden = !open; return; }
+  if (e.target.id === 'tab-steps') { state.tab = 'steps'; save(); render(); }
+  if (e.target.id === 'tab-plan') { state.tab = 'plan'; save(); render(); }
+  if (e.target.id === 'reset') { state.checks = {}; save(); render(); }
+});
+document.addEventListener('change', e => {
+  const c = e.target.closest('[data-check]'); if (!c) return;
+  state.checks[c.dataset.check] = c.checked; save();
+  const keepOpen = [...document.querySelectorAll('.ai-toggle[aria-expanded="true"]')].map(b => b.getAttribute('aria-controls'));
+  render();
+  keepOpen.forEach(id => { const b = document.querySelector(`[aria-controls="${id}"]`); if (b) { b.setAttribute('aria-expanded', 'true'); document.getElementById(id).hidden = false; } });
+});
+render();
+</script>
+</body>
+</html>

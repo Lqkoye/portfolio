@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Climbing Analyzer, projet de Nans Jullien</title>
 <meta name="description" content="Un outil qui analyse une vidéo d&#x27;escalade et rédige un rapport de coaching.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FAFAF7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -14,37 +14,43 @@
 <meta property="og:title" content="Climbing Analyzer, projet de Nans Jullien">
 <meta property="og:description" content="Un outil qui analyse une vidéo d&#x27;escalade et rédige un rapport de coaching.">
 <meta property="og:url" content="https://lqkoye.github.io/portfolio/projet-1.html">
-<meta property="og:image" content="https://lqkoye.github.io/portfolio/og-image.png?v=34">
+<meta property="og:image" content="https://lqkoye.github.io/portfolio/og-image.png?v=37">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lqkoye.github.io/portfolio/projet-1.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="preload" href="fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
 
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <header class="nav">
-  <a href="index.html" class="nav-logo"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M104 14c34 4 70 28 78 64 8 36-14 70-40 90-26 20-62 26-90 12S8 132 10 100 22 40 48 24c18-11 36-12 56-10z"/></svg>Nans Jullien</a>
+  <a href="index.html" class="nav-logo"><i aria-hidden="true"></i>Nans Jullien</a>
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="nav-links" id="menu" aria-label="Navigation principale">
     <a href="index.html#projets" data-nav="projets" aria-current="page">Projets</a>
     <a href="a-propos.html" data-nav="apropos">À propos</a>
     <a href="contact.html" data-nav="contact">Contact</a>
+    <a href="mailto:nans.gabjullien@gmail.com" class="nav-cta">Écris-moi</a>
+    <span class="nav-ind" aria-hidden="true"></span>
   </nav>
 </header>
 
-<main id="contenu" class="project" style="--pc:#E8420A">
-  <a href="index.html#projets" class="back">Tous les projets</a>
-  <h1>Climbing Analyzer</h1>
-  <p class="meta">Projet personnel, 2025<br>Python, OpenCV, MediaPipe, API Claude</p>
-  <p class="lead">Un outil qui prend une vidéo d’escalade, repère les positions du corps et rédige un rapport avec des conseils. Je ne suis pas développeur : je l’ai conçu et prototypé avec Claude Code.</p>
-  <figure class="pv" style="view-transition-name:pv-projet-1;--mw:1152px;--r:1.1028"><picture><source type="image/webp" srcset="img/p/ca-progression-640.webp 640w, img/p/ca-progression-960.webp 960w, img/p/ca-progression-1280.webp 1280w, img/p/ca-progression-1600.webp 1600w, img/p/ca-progression-2000.webp 2000w, img/p/ca-progression-2360.webp 2360w" sizes="(max-width: 760px) calc(100vw - 44px), 1152px"><img src="img/p/ca-progression-1600.jpg" width="2360" height="2140" alt="Page de progression de Climbing Analyzer, avec les courbes d&#x27;angles" decoding="async"></picture><figcaption>La progression sur mes séances. Ce sont mes vraies données.</figcaption></figure><section class="block"><h2 class="h3">Le problème</h2><div class="txt"><p>Sur une vidéo de grimpe on voit plein de choses, mais sans coach on ne sait pas quoi en tirer.</p></div></section><section class="block"><h2 class="h3">Comment j’ai fait</h2><div class="txt"><p>J’ai découpé le trajet entre la vidéo et le rapport en étapes, puis dessiné l’interface autour de trois questions : ce qui va, ce qui coince, et est-ce que je progresse.</p></div></section><section class="wide"><h2>De la vidéo au rapport</h2><ol class="steps"><li><strong>Vidéo</strong>Un bloc ou une voie, avec la zone à analyser et des repères posés sur l’image.</li><li><strong>Images clés</strong>Extraites à intervalle fixe ou quand ça bouge, avec OpenCV.</li><li><strong>Squelette</strong>MediaPipe mesure les angles des articulations et le centre de gravité.</li><li><strong>Analyse</strong>Claude regarde chaque image avec ses mesures.</li><li><strong>Rapport</strong>Les conseils, l’historique et la comparaison entre séances.</li></ol></section><section class="block"><h2 class="h3">Mes choix</h2><div class="txt"><p>Les angles sont mesurés par MediaPipe avant que Claude donne son avis. Les conseils partent donc de mesures, pas seulement d’une impression.</p><p>D’une séance à l’autre, les erreurs sont classées en résolues, nouvelles ou récurrentes.</p></div></section><div class="row-imgs"><figure class="pv reveal" style="--mw:1000px;--r:1.1772"><picture><source type="image/webp" srcset="img/p/ca-comparaison-640.webp 640w, img/p/ca-comparaison-960.webp 960w, img/p/ca-comparaison-1280.webp 1280w, img/p/ca-comparaison-1600.webp 1600w, img/p/ca-comparaison-2000.webp 2000w" sizes="(max-width: 760px) calc(100vw - 44px), 600px"><img src="img/p/ca-comparaison-1600.jpg" width="2000" height="1699" alt="Comparaison de deux séances" loading="lazy" decoding="async"></picture><figcaption>Deux séances comparées, articulation par articulation.</figcaption></figure><figure class="pv reveal" style="--mw:898px;--r:1.1732"><picture><source type="image/webp" srcset="img/p/ca-rapport-640.webp 640w, img/p/ca-rapport-960.webp 960w, img/p/ca-rapport-1280.webp 1280w, img/p/ca-rapport-1600.webp 1600w, img/p/ca-rapport-1795.webp 1795w" sizes="(max-width: 760px) calc(100vw - 44px), 600px"><img src="img/p/ca-rapport-1600.jpg" width="1795" height="1530" alt="Rapport de coaching" loading="lazy" decoding="async"></picture><figcaption>Un rapport, tel que Claude l’a rédigé.</figcaption></figure></div><section class="block"><h2 class="h3">Où ça en est</h2><div class="txt"><p>L’outil fonctionne et je l’ai testé sur mes propres vidéos : rapport, comparaison et progression.</p></div></section>
-  <nav class="next" aria-label="Autres projets"><a class="link" href="projet-6.html">Collection Couleurs</a><a class="link" href="projet-2.html">grimpe.app</a></nav>
+<main id="contenu" style="--pc:#E8420A">
+  <header class="top" data-stop="En bref" style="--pc:#E8420A;--on:#141414">
+    <a href="index.html#projets" class="back">Tous les projets</a>
+    <h1>Climbing Analyzer</h1>
+    <p class="lead">Un outil qui prend une vidéo d’escalade, repère les positions du corps et rédige un rapport avec des conseils. Projet personnel, 2025.</p>
+    <dl class="brief"><div><dt>Le problème</dt><dd>Sur une vidéo de grimpe on voit plein de choses, mais sans coach on ne sait pas quoi en tirer.</dd></div><div><dt>Mon rôle</dt><dd>La conception, l’interface et le prototype, codé avec Claude Code. Je ne suis pas développeur.</dd></div><div><dt>Les outils</dt><dd>Python, OpenCV, MediaPipe et l’API Claude.</dd></div><div><dt>Où ça en est</dt><dd>L’outil fonctionne. Je l’ai testé sur mes propres vidéos.</dd></div></dl>
+    <div class="mode" role="group" aria-label="Niveau de détail"><button type="button" data-mode="bref" aria-pressed="false">En bref</button><button type="button" data-mode="detail" aria-pressed="true">En détail</button></div>
+  </header>
+  <div class="case">
+  <figure class="pv" style="--mw:1152px;--r:1.1028"><button type="button" class="zoom" data-cursor="Agrandir" aria-label="Agrandir l'image : Page de progression de Climbing Analyzer, avec les courbes d&#x27;angles" style="view-transition-name:pv-projet-1;"><picture><source type="image/webp" srcset="img/p/ca-progression-640.webp 640w, img/p/ca-progression-960.webp 960w, img/p/ca-progression-1280.webp 1280w, img/p/ca-progression-1600.webp 1600w, img/p/ca-progression-2000.webp 2000w, img/p/ca-progression-2360.webp 2360w" sizes="(max-width: 760px) calc(100vw - 44px), 1152px"><img src="img/p/ca-progression-1600.jpg" width="2360" height="2140" alt="Page de progression de Climbing Analyzer, avec les courbes d&#x27;angles" decoding="async"></picture></button><figcaption>La progression sur mes séances. Ce sont mes vraies données.</figcaption></figure><section class="block detail" data-stop="Comment j&#x27;ai fait"><h2>Comment j’ai fait</h2><div class="txt"><p>J’ai découpé le trajet entre la vidéo et le rapport en étapes, puis dessiné l’interface autour de trois questions : ce qui va, ce qui coince, et est-ce que je progresse.</p></div></section><section class="wide detail" data-stop="De la vidéo au rapport"><h2>De la vidéo au rapport</h2><ol class="steps"><li><strong>Vidéo</strong>Un bloc ou une voie, avec la zone à analyser et des repères posés sur l’image.</li><li><strong>Images clés</strong>Extraites à intervalle fixe ou quand ça bouge, avec OpenCV.</li><li><strong>Squelette</strong>MediaPipe mesure les angles des articulations et le centre de gravité.</li><li><strong>Analyse</strong>Claude regarde chaque image avec ses mesures.</li><li><strong>Rapport</strong>Les conseils, l’historique et la comparaison entre séances.</li></ol></section><section class="block detail" data-stop="Mes choix"><h2>Mes choix</h2><div class="txt"><p>Les angles sont mesurés par MediaPipe avant que Claude donne son avis. Les conseils partent donc de mesures, pas seulement d’une impression.</p><p>D’une séance à l’autre, les erreurs sont classées en résolues, nouvelles ou récurrentes.</p></div></section><div class="row-imgs"><figure class="pv reveal" style="--mw:1000px;--r:1.1772"><button type="button" class="zoom" data-cursor="Agrandir" aria-label="Agrandir l'image : Comparaison de deux séances" style=""><picture><source type="image/webp" srcset="img/p/ca-comparaison-640.webp 640w, img/p/ca-comparaison-960.webp 960w, img/p/ca-comparaison-1280.webp 1280w, img/p/ca-comparaison-1600.webp 1600w, img/p/ca-comparaison-2000.webp 2000w" sizes="(max-width: 760px) calc(100vw - 44px), 600px"><img src="img/p/ca-comparaison-1600.jpg" width="2000" height="1699" alt="Comparaison de deux séances" loading="lazy" decoding="async"></picture></button><figcaption>Deux séances comparées, articulation par articulation.</figcaption></figure><figure class="pv reveal" style="--mw:898px;--r:1.1732"><button type="button" class="zoom" data-cursor="Agrandir" aria-label="Agrandir l'image : Rapport de coaching" style=""><picture><source type="image/webp" srcset="img/p/ca-rapport-640.webp 640w, img/p/ca-rapport-960.webp 960w, img/p/ca-rapport-1280.webp 1280w, img/p/ca-rapport-1600.webp 1600w, img/p/ca-rapport-1795.webp 1795w" sizes="(max-width: 760px) calc(100vw - 44px), 600px"><img src="img/p/ca-rapport-1600.jpg" width="1795" height="1530" alt="Rapport de coaching" loading="lazy" decoding="async"></picture></button><figcaption>Un rapport, tel que Claude l’a rédigé.</figcaption></figure></div>
+  </div>
+  <a class="next" href="projet-2.html" style="--nc:#2A40E0;--no:#FAFAF7" data-cursor="Ouvrir"><small>Projet suivant</small><span class="big">grimpe.app</span></a>
 </main>
 
 <footer class="foot">
@@ -62,6 +68,6 @@
   <p class="foot-copy">© 2026 Nans Jullien</p>
 </footer>
 
-<script src="main.js?v=34" defer></script>
+<script src="main.js?v=37" defer></script>
 </body>
 </html>

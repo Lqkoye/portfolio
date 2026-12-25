@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>À propos de Nans Jullien</title>
 <meta name="description" content="Nans Jullien, designer UX/UI et graphiste près d&#x27;Aix-en-Provence.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FAFAF7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -14,32 +14,33 @@
 <meta property="og:title" content="À propos de Nans Jullien">
 <meta property="og:description" content="Nans Jullien, designer UX/UI et graphiste près d&#x27;Aix-en-Provence.">
 <meta property="og:url" content="https://lqkoye.github.io/portfolio/a-propos.html">
-<meta property="og:image" content="https://lqkoye.github.io/portfolio/og-image.png?v=34">
+<meta property="og:image" content="https://lqkoye.github.io/portfolio/og-image.png?v=37">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lqkoye.github.io/portfolio/a-propos.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="preload" href="fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
 
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <header class="nav">
-  <a href="index.html" class="nav-logo"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M104 14c34 4 70 28 78 64 8 36-14 70-40 90-26 20-62 26-90 12S8 132 10 100 22 40 48 24c18-11 36-12 56-10z"/></svg>Nans Jullien</a>
+  <a href="index.html" class="nav-logo"><i aria-hidden="true"></i>Nans Jullien</a>
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="nav-links" id="menu" aria-label="Navigation principale">
     <a href="index.html#projets" data-nav="projets">Projets</a>
     <a href="a-propos.html" data-nav="apropos" aria-current="page">À propos</a>
     <a href="contact.html" data-nav="contact">Contact</a>
+    <a href="mailto:nans.gabjullien@gmail.com" class="nav-cta">Écris-moi</a>
+    <span class="nav-ind" aria-hidden="true"></span>
   </nav>
 </header>
 
 <main id="contenu" class="about">
-  <h1>À propos</h1>
+  <h1 data-stop="À propos">À propos</h1>
   <div class="about-top">
     <img src="img/portrait.jpg" alt="Portrait de Nans Jullien" width="900" height="1200" decoding="async">
     <div>
@@ -49,10 +50,10 @@
       <p>En dehors de l’écran, je grimpe, assez pour en avoir fait deux projets perso. Je produis aussi de la musique et je fais de la photo.</p>
     </div>
   </div>
-  <section class="block"><h2 class="h3">Compétences</h2><div class="txt"><p>UX/UI, wireframes, prototypage, design system, responsive, identité visuelle, direction artistique, print et web.</p></div></section>
-  <section class="block"><h2 class="h3">Outils</h2><div class="txt"><p>Figma, Photoshop, Illustrator, InDesign, Framer, Blender et Cinema 4D, Notion, HTML et CSS, IA générative.</p></div></section>
-  <section class="block"><h2 class="h3">Parcours</h2><ol class="years"><li><span>2022 à 2024</span><span><b>Cursus Mastère Direction Artistique</b><span>Spécialité UX/UI, Ynov Aix</span></span></li><li><span>2021 à 2024</span><span><b>Alternance graphiste et UX/UI</b><span>Qwamplify, agence de marketing digital</span></span></li><li><span>2021</span><span><b>Stage graphiste et webdesign</b><span>Resonnance</span></span></li><li><span>2019 à 2022</span><span><b>Licence Création &amp; Digital Design</b><span>Ynov Aix</span></span></li><li><span>2017 à 2018</span><span><b>Service civique</b><span>FuvLab : ateliers d’initiation à la programmation, accueil et gestion de l’association</span></span></li></ol></section>
-  <section class="block"><h2 class="h3">Me contacter</h2><div class="txt"><p>Je cherche un poste ou des missions. <a class="link" href="contact.html">Mes coordonnées</a></p></div></section>
+  <section class="block" data-stop="Compétences"><h2>Compétences</h2><div class="txt"><p>UX/UI, wireframes, prototypage, design system, responsive, identité visuelle, direction artistique, print et web.</p></div></section>
+  <section class="block" data-stop="Outils"><h2>Outils</h2><div class="txt"><p>Figma, Photoshop, Illustrator, InDesign, Framer, Blender et Cinema 4D, Notion, HTML et CSS, IA générative.</p></div></section>
+  <section class="block" data-stop="Parcours"><h2>Parcours</h2><ol class="topo"><li><span class="yr">2022 à 2024</span><b>Cursus Mastère Direction Artistique</b><span>Spécialité UX/UI, Ynov Aix</span></li><li><span class="yr">2021 à 2024</span><b>Alternance graphiste et UX/UI</b><span>Qwamplify, agence de marketing digital</span></li><li><span class="yr">2021</span><b>Stage graphiste et webdesign</b><span>Resonnance</span></li><li><span class="yr">2019 à 2022</span><b>Licence Création &amp; Digital Design</b><span>Ynov Aix</span></li><li><span class="yr">2017 à 2018</span><b>Service civique</b><span>FuvLab : ateliers d’initiation à la programmation, accueil et gestion de l’association</span></li></ol></section>
+  <section class="block" data-stop="Me contacter"><h2>Me contacter</h2><div class="txt"><p>Je cherche un poste ou des missions. <a class="link" href="contact.html">Mes coordonnées</a></p></div></section>
 </main>
 
 <footer class="foot">
@@ -70,6 +71,6 @@
   <p class="foot-copy">© 2026 Nans Jullien</p>
 </footer>
 
-<script src="main.js?v=34" defer></script>
+<script src="main.js?v=37" defer></script>
 </body>
 </html>

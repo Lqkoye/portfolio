@@ -246,3 +246,32 @@
     if (!rafP) rafP = requestAnimationFrame(step);
   }, { passive: true });
 })();
+
+/* Barre de progression : une prise grimpe la voie au fil du défilement */
+(() => {
+  const P = 'M104 14c34 4 70 28 78 64 8 36-14 70-40 90-26 20-62 26-90 12S8 132 10 100 22 40 48 24c18-11 36-12 56-10z';
+  const route = document.createElement('div');
+  route.className = 'route';
+  route.setAttribute('aria-hidden', 'true');
+  const marks = [0.2, 0.4, 0.6, 0.8, 1];
+  route.innerHTML = '<span class="route-done"></span>' +
+    marks.map(m => `<span class="route-mark" style="bottom:${m * 100}%"></span>`).join('') +
+    `<span class="route-climber"><svg viewBox="0 0 200 200"><path d="${P}"/><circle class="rc-in" cx="100" cy="98" r="22"/></svg></span>`;
+  document.body.append(route);
+  const dots = route.querySelectorAll('.route-mark');
+  let ticking = false, wasTop = false;
+  const update = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    route.style.setProperty('--p', p.toFixed(4));
+    dots.forEach((d, i) => d.classList.toggle('hit', p >= marks[i] - 0.001));
+    const top = p > 0.995;
+    if (top && !wasTop) { route.classList.remove('top'); void route.offsetWidth; route.classList.add('top'); }
+    wasTop = top;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+

@@ -171,8 +171,7 @@
   }
 
   /* ---------- parcours : la corde monte avec le défilement ---------- */
-  const topo = $('.topo');
-  if (topo) {
+  $$('.topo').forEach(topo => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'rope'); svg.setAttribute('aria-hidden', 'true');
     svg.innerHTML = '<path class="r0"/><path class="r1" pathLength="1"/>';
@@ -197,7 +196,7 @@
     addEventListener('scroll', grow, { passive: true });
     addEventListener('resize', draw);
     document.fonts && document.fonts.ready.then(draw);
-  }
+  });
 
   /* ---------- pages projet : en bref / en détail ---------- */
   const mode = $('.mode');

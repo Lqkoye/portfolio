@@ -97,14 +97,14 @@ h3{ font-size:clamp(24px,2.3vw,32px); line-height:1.12; letter-spacing:-.025em; 
 .panel{ background-color:var(--pc); color:var(--on); padding:clamp(40px,5vw,76px) clamp(28px,5vw,76px) clamp(36px,4.4vw,64px) var(--px); }
 .panel + .panel{ padding-left:clamp(28px,5vw,76px); padding-right:var(--px); }
 .panel h3{ font-size:clamp(32px,3.7vw,54px); letter-spacing:-.025em; margin-bottom:clamp(20px,2.4vw,34px); }
-.panel a{ display:grid; grid-template-columns:clamp(104px,10.4vw,150px) 1fr; gap:clamp(16px,1.8vw,26px); align-items:center; padding:16px 0; border-top:1px solid currentColor; text-decoration:none; }
-.panel li:last-child a{ border-bottom:1px solid currentColor; }
-.panel img{ width:100%; border-radius:4px; }
-.panel span{ font-family:var(--display); font-weight:600; font-size:clamp(21px,1.9vw,28px); line-height:1.16; letter-spacing:-.018em; }
-.panel span{ text-wrap:balance; }
-.panel small{ display:block; margin-top:5px; font-family:var(--sans); font-weight:400; font-size:16px; letter-spacing:0; text-decoration:underline transparent 2px; text-underline-offset:4px; transition:text-decoration-color .25s; }
-.panel a:hover small{ text-decoration-color:currentColor; }
-.panel > p{ margin-top:22px; }
+.panel .topo{ --hc:var(--on); --sc:var(--pc); --ring:var(--pc); --sub:var(--on); }
+.panel .topo b{ font-size:clamp(23px,2.1vw,31px); letter-spacing:-.025em; }
+.panel .topo span{ font-size:17px; margin-top:3px; }
+.panel .topo li{ padding-bottom:26px; }
+.panel .rope .r0{ stroke:currentColor; opacity:.45; }
+.panel .rope .r1{ stroke:currentColor; }
+.panel dl{ display:grid; grid-template-columns:1fr 1fr; gap:16px 28px; margin-top:clamp(26px,3vw,40px); padding-top:18px; border-top:1px solid currentColor; }
+.panel dt{ font-weight:700; }
 .panel :focus-visible{ outline-color:currentColor; }
 .nav :focus-visible, .foot :focus-visible{ outline-color:var(--cream); }
 
@@ -131,6 +131,9 @@ h3{ font-size:clamp(24px,2.3vw,32px); line-height:1.12; letter-spacing:-.025em; 
 .thumb::after, .zoom::after{ content:""; position:absolute; inset:0; border-radius:var(--radius); box-shadow:inset 0 0 0 1px rgba(20,20,20,.1); pointer-events:none; }
 .thumb .alt{ position:absolute; inset:0; opacity:0; transition:opacity .4s; background:var(--alt,var(--bg)); border-radius:var(--radius); }
 .thumb .alt img{ height:100%; object-fit:contain; }
+.mark{ position:absolute; left:var(--x); top:var(--y); width:clamp(24px,2.5vw,36px); aspect-ratio:1.06; translate:-50% -50%; display:grid; place-items:center; border-radius:var(--blob); background:var(--orange); color:var(--ink); font-style:normal; font-weight:700; font-size:clamp(13px,1.15vw,16px); box-shadow:0 0 0 3px #fff, 0 6px 14px -6px rgba(20,20,20,.5); transition:scale .45s cubic-bezier(.2,1.6,.4,1); }
+.mark:nth-of-type(2){ transition-delay:.07s; } .mark:nth-of-type(3){ transition-delay:.14s; }
+.proj:hover .mark{ scale:1.22; }
 .proj h3{ margin-top:20px; font-size:clamp(27px,2.7vw,40px); }
 .proj h3 span{ background:linear-gradient(var(--pc),var(--pc)) 0 96% / 0 3px no-repeat; transition:background-size .5s var(--ease); }
 .proj p{ margin-top:8px; max-width:44ch; color:var(--body); }
@@ -162,11 +165,11 @@ h3{ font-size:clamp(24px,2.3vw,32px); line-height:1.12; letter-spacing:-.025em; 
 .rope .r1{ stroke:var(--orange); stroke-width:3; }
 .topo li{ position:relative; padding-bottom:30px; }
 .topo li:last-child{ padding-bottom:0; }
-.topo li::before{ content:""; position:absolute; left:calc(-52px + var(--hx,8px)); top:3px; width:19px; height:18px; border-radius:var(--blob); background:radial-gradient(circle at 52% 50%, var(--bg) 0 13%, transparent 17%) var(--orange); rotate:var(--hr,0deg); box-shadow:0 0 0 4px var(--bg); transition:scale .6s cubic-bezier(.2,1.5,.4,1); }
+.topo li::before{ content:""; position:absolute; left:calc(-52px + var(--hx,8px)); top:3px; width:19px; height:18px; border-radius:var(--blob); background:radial-gradient(circle at 52% 50%, var(--sc,var(--bg)) 0 13%, transparent 17%) var(--hc,var(--orange)); rotate:var(--hr,0deg); box-shadow:0 0 0 4px var(--ring,var(--bg)); transition:scale .6s cubic-bezier(.2,1.5,.4,1); }
 .topo li:nth-of-type(2n){ --hx:16px; --hr:90deg; }
 .topo li:nth-of-type(3n){ --hx:2px; --hr:200deg; }
 .topo b{ display:block; font-family:var(--display); font-weight:600; font-size:clamp(20px,1.7vw,24px); line-height:1.2; letter-spacing:-.012em; }
-.topo span{ display:block; color:var(--gray); }
+.topo span{ display:block; color:var(--sub,var(--gray)); }
 .topo .yr{ font-size:15.5px; }
 
 /* ---------- contact ---------- */

@@ -126,7 +126,9 @@
       el, dir: +el.dataset.dir || 1, x: 0, half: el.scrollWidth / 2
     }));
     let lastY = scrollY, vel = 0, scrollDir = 1, visible = true, raf = 0;
-    addEventListener('resize', () => tracks.forEach(t => { t.half = t.el.scrollWidth / 2; }));
+    const measure = () => tracks.forEach(t => { t.half = t.el.scrollWidth / 2; });
+    addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       tapes.classList.toggle('is-off', !visible);
